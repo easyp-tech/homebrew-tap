@@ -5,15 +5,16 @@
 class Easyp < Formula
   desc "Easy modern protobuf tooling for all your needs."
   homepage "https://easyp.tech"
-  version "0.17.0"
+  version "1.0.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/easyp-tech/easyp/releases/download/v0.17.0/easyp-0.17.0-darwin-amd64.tar.gz"
-      sha256 "aabc119af21c333b0767284112f4785bd5dd6ad4b2ce6682e776915a6aedefdb"
+      url "https://github.com/easyp-tech/easyp/releases/download/v1.0.0/easyp-1.0.0-darwin-amd64.tar.gz"
+      sha256 "9fa721a5f7c0cb983e8f5d20d71eac33860d848d778e744a79fb8baff3ab6d7a"
 
       define_method(:install) do
         bin.install "easyp"
+        bin.install "easyp-mcp"
         output = Utils.popen_read("#{bin}/easyp completion bash")
         (bash_completion/"easyp").write output
         output = Utils.popen_read("#{bin}/easyp completion zsh")
@@ -22,11 +23,12 @@ class Easyp < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/easyp-tech/easyp/releases/download/v0.17.0/easyp-0.17.0-darwin-arm64.tar.gz"
-      sha256 "3fb5eeded7afac1ba39cddf09a9e4e0fd230fa922da1a001facbbe4028fb35e9"
+      url "https://github.com/easyp-tech/easyp/releases/download/v1.0.0/easyp-1.0.0-darwin-arm64.tar.gz"
+      sha256 "e4fa40293348d354a01a3fd0f91851876b377db3f21decf703752edafb67192c"
 
       define_method(:install) do
         bin.install "easyp"
+        bin.install "easyp-mcp"
         output = Utils.popen_read("#{bin}/easyp completion bash")
         (bash_completion/"easyp").write output
         output = Utils.popen_read("#{bin}/easyp completion zsh")
@@ -38,10 +40,11 @@ class Easyp < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/easyp-tech/easyp/releases/download/v0.17.0/easyp-0.17.0-linux-amd64.tar.gz"
-      sha256 "adaff312650ecc7374b36209a006b16359ab783d68ead868957ab33f0f740470"
+      url "https://github.com/easyp-tech/easyp/releases/download/v1.0.0/easyp-1.0.0-linux-amd64.tar.gz"
+      sha256 "ea9186b472ddeebc9bbbbe55392b8282cd9e6f27bb60fb7c9f78015978097a45"
       define_method(:install) do
         bin.install "easyp"
+        bin.install "easyp-mcp"
         output = Utils.popen_read("#{bin}/easyp completion bash")
         (bash_completion/"easyp").write output
         output = Utils.popen_read("#{bin}/easyp completion zsh")
@@ -50,10 +53,11 @@ class Easyp < Formula
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/easyp-tech/easyp/releases/download/v0.17.0/easyp-0.17.0-linux-armv6.tar.gz"
-      sha256 "26d88de492b0ac3aee13ed1d7b87be9d1328f4d2ea373776539b78abb1ec048a"
+      url "https://github.com/easyp-tech/easyp/releases/download/v1.0.0/easyp-1.0.0-linux-armv6.tar.gz"
+      sha256 "8e79598b200a93842e01a451113c0e10e55e090c015ba8139e611aea487d80c2"
       define_method(:install) do
         bin.install "easyp"
+        bin.install "easyp-mcp"
         output = Utils.popen_read("#{bin}/easyp completion bash")
         (bash_completion/"easyp").write output
         output = Utils.popen_read("#{bin}/easyp completion zsh")
@@ -62,10 +66,11 @@ class Easyp < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/easyp-tech/easyp/releases/download/v0.17.0/easyp-0.17.0-linux-arm64.tar.gz"
-      sha256 "795a42743dbefcce63e690438c318cd0212cb96da5a75972068b57c600caa64d"
+      url "https://github.com/easyp-tech/easyp/releases/download/v1.0.0/easyp-1.0.0-linux-arm64.tar.gz"
+      sha256 "19bf188951986d1ff265bd3b39e4a61fc0c842de335b2d412db22ef5823d27f6"
       define_method(:install) do
         bin.install "easyp"
+        bin.install "easyp-mcp"
         output = Utils.popen_read("#{bin}/easyp completion bash")
         (bash_completion/"easyp").write output
         output = Utils.popen_read("#{bin}/easyp completion zsh")
@@ -77,5 +82,6 @@ class Easyp < Formula
 
   test do
     system "#{bin}/easyp --version"
+    system "#{bin}/easyp-mcp --version"
   end
 end
