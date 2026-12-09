@@ -5,12 +5,12 @@
 class Easyp < Formula
   desc "Easy modern protobuf tooling for all your needs."
   homepage "https://easyp.tech"
-  version "1.1.0"
+  version "1.1.1"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/easyp-tech/easyp/releases/download/v1.1.0/easyp-1.1.0-darwin-amd64.tar.gz"
-      sha256 "d117ddc9fdf01cba3c19c88175929e23e5e3d44d7af687d639624a6d79dda678"
+      url "https://github.com/easyp-tech/easyp/releases/download/v1.1.1/easyp-1.1.1-darwin-amd64.tar.gz"
+      sha256 "aa750b12450a16ae1482a3a7a70dfbc3be1dbf939dfea8a686149dbff221acbe"
 
       define_method(:install) do
         bin.install "easyp"
@@ -23,8 +23,8 @@ class Easyp < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/easyp-tech/easyp/releases/download/v1.1.0/easyp-1.1.0-darwin-arm64.tar.gz"
-      sha256 "f3849d4327f7f2af1c77708fc8e35f46f68601df34d93857d9676e6f330d5650"
+      url "https://github.com/easyp-tech/easyp/releases/download/v1.1.1/easyp-1.1.1-darwin-arm64.tar.gz"
+      sha256 "efa5f018549a6d286a7a632cac5ec58279197b38c1c93b2c5266dfc0b2b0caf7"
 
       define_method(:install) do
         bin.install "easyp"
@@ -40,8 +40,8 @@ class Easyp < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/easyp-tech/easyp/releases/download/v1.1.0/easyp-1.1.0-linux-amd64.tar.gz"
-      sha256 "ba3c5990f43a1cfe0e5274ae14b6d2723197e6519e028044a9068c42a1c694a7"
+      url "https://github.com/easyp-tech/easyp/releases/download/v1.1.1/easyp-1.1.1-linux-amd64.tar.gz"
+      sha256 "6addc598edbb4c55e12fc5cc35a1da1d00c11f472786636023079855b3c49710"
       define_method(:install) do
         bin.install "easyp"
         bin.install "easyp-mcp"
@@ -53,8 +53,8 @@ class Easyp < Formula
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/easyp-tech/easyp/releases/download/v1.1.0/easyp-1.1.0-linux-armv6.tar.gz"
-      sha256 "d168f4cd13541de7daf6558e15e51f340bc88ff8d6451729edfbe0d40b56db7b"
+      url "https://github.com/easyp-tech/easyp/releases/download/v1.1.1/easyp-1.1.1-linux-armv6.tar.gz"
+      sha256 "8196329177ffe0572515612bc63a7bec7a42976615e4bfe2f0cb137f0a582f90"
       define_method(:install) do
         bin.install "easyp"
         bin.install "easyp-mcp"
@@ -66,8 +66,8 @@ class Easyp < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/easyp-tech/easyp/releases/download/v1.1.0/easyp-1.1.0-linux-arm64.tar.gz"
-      sha256 "e756d2f8e07a66808102dfc144bb2cd564ab7bc5f7b5817eb3c40c3a59dd4358"
+      url "https://github.com/easyp-tech/easyp/releases/download/v1.1.1/easyp-1.1.1-linux-arm64.tar.gz"
+      sha256 "177a12401accaa7e5272dc17842c7ad135efb15983b8ee49311b67fd516e81a7"
       define_method(:install) do
         bin.install "easyp"
         bin.install "easyp-mcp"
